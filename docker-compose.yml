@@ -1,0 +1,19 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: blackcore_tech
+    restart: always
+    expose:
+      - "80"
+    environment:
+      - VIRTUAL_HOST=blackcore.blackcoretech.duckdns.org
+      - VIRTUAL_PORT=80
+      - LETSENCRYPT_HOST=blackcore.blackcoretech.duckdns.org
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true
