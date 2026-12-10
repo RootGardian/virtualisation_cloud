@@ -39,7 +39,7 @@ jobs:
 
       - name: Build and start Backend container
         run: |
-          docker build -t backend-app ./Backend
+          docker build -t backend-app ./backend
           docker run -d --name backend-container -p 3000:3000 -e PORT=3000 -e JWT_SECRET=ci-test-secret backend-app
 
       - name: Wait for Backend to be ready
