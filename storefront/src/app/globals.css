@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@theme {
+  /* ==========================================================================
+     Palette de marque — SHAKÛR ÉPICERIE
+     ========================================================================== */
+  --color-brand-mahogany: #653226;
+  --color-brand-mahogany-dark: #4a231a;
+  --color-brand-gold: #b38b59;
+  --color-brand-gold-light: #d9bc8c;
+  --color-brand-champagne: #d9bc8c;
+  --color-brand-cream: #faf7f2;
+  --color-brand-parchemin: #f3ece1;
+  --color-brand-ink: #241714;
+  --color-brand-taupe: #7e6852;
+
+  /* ==========================================================================
+     Typographie
+     ========================================================================== */
+  --font-serif: var(--font-serif-display), "Cormorant Garamond", Georgia, serif;
+  --font-cinzel: var(--font-cinzel-display), "Cinzel", Georgia, serif;
+  --font-sans: var(--font-sans-body), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* ==========================================================================
+     Animations & transitions
+     ========================================================================== */
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 1s ease-out both;
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-slow-zoom: slow-zoom 12s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes slow-zoom {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}
+
+@theme {
+  /* Échelle de tailles de police — augmentée pour une meilleure lisibilité */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+  --text-5xl: 3.25rem;
+  --text-6xl: 4rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-brand-cream);
+    color: var(--color-brand-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-mahogany);
+    color: var(--color-brand-cream);
+  }
+
+  /* Fine scrollbar en harmonie avec la direction artistique */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-brand-parchemin);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-brand-gold) 55%, transparent);
+    border-radius: 9999px;
+    border: 2px solid var(--color-brand-parchemin);
+  }
+}
+
+@layer components {
+  /* Lien de navigation avec soulignement doré animé */
+  .nav-link {
+    position: relative;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    height: 1px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: right;
+    background-color: var(--color-brand-gold);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Filet double doré — ornement éditorial */
+  .gold-double-rule {
+    height: 1px;
+    background-color: var(--color-brand-gold);
+    position: relative;
+  }
+  .gold-double-rule::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 4px;
+    height: 1px;
+    background-color: var(--color-brand-gold);
+    opacity: 0.35;
+  }
+
+  /* Surtitre éditorial en capitales espacées */
+  .eyebrow {
+    font-family: var(--font-cinzel);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--color-brand-gold);
+  }
+
+  /* Balayage doré sur les boutons pleins au survol */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-shine::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      rgba(255, 255, 255, 0.28),
+      transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+  }
+  .btn-shine:hover::before {
+    left: 130%;
+  }
+}
+
+/* ==========================================================================
+   Impression du reçu de commande — masque la navigation et épure le reçu
+   ========================================================================== */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+}
