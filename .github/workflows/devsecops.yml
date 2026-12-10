@@ -22,7 +22,7 @@ jobs:
           config: p/default
 
       - name: Trivy Filesystem Vulnerability Scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@master
         with:
           scan-type: 'fs'
           scan-ref: '.'
