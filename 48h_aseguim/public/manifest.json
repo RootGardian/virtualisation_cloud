@@ -1,0 +1,20 @@
+{
+  "short_name": "48H ASEGUIM",
+  "name": "Les 48 Heures de l'ASEGUIM de Mohammédia",
+  "icons": [
+    {
+      "src": "/aseguim_logo_transparent.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/aseguim_logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#00853F",
+  "background_color": "#0B0F19"
+}

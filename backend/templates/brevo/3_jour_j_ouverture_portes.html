@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jour J • Ouverture des accès et émargement — 48H de l'ASEGUIM</title>
+    <style>
+        @media only screen and (max-width: 600px) {
+            .email-container { width: 100% !important; max-width: 100% !important; }
+            .content-padding { padding: 20px 16px !important; }
+            .header-padding { padding: 14px 14px !important; }
+            .mobile-title { font-size: 17px !important; line-height: 1.35 !important; }
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #F8F9FA; font-family: Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; color: #1F2937;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #F8F9FA; margin: 0; padding: 24px 8px;">
+        <tr>
+            <td align="center">
+                
+                <table class="email-container" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 580px; width: 100%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.03);">
+                    
+                    <!-- EN-TÊTE SOBRE & OFFICIEL AVEC LOGOS -->
+                    <tr>
+                        <td class="header-padding" style="padding: 16px 20px 14px; border-bottom: 1px solid #E5E7EB; background-color: #FFFFFF;">
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td align="left" valign="middle" style="width: 70px;">
+                                        <img src="https://backend-dm-z3bi.onrender.com/assets/aseguim_logo.jpeg" alt="ASEGUIM" height="34" style="display: block; height: 34px; max-height: 34px; width: auto; border-radius: 4px;" border="0" />
+                                    </td>
+                                    <td align="center" valign="middle" style="padding: 0 6px;">
+                                        <div style="font-size: 13px; font-weight: 800; color: #111827; letter-spacing: -0.2px; text-transform: uppercase; line-height: 1.25;">
+                                            48 Heures de l'ASEGUIM
+                                        </div>
+                                        <div style="font-size: 9.5px; font-weight: 700; color: #044335; letter-spacing: 0.8px; text-transform: uppercase; margin-top: 2px;">
+                                            Mohammédia • Édition 2026
+                                        </div>
+                                    </td>
+                                    <td align="right" valign="middle" style="width: 70px;">
+                                        <img src="https://backend-dm-z3bi.onrender.com/assets/branding_guinee.jpg" alt="Branding Guinée" height="34" style="display: block; height: 34px; max-height: 34px; width: auto; border-radius: 4px; margin-left: auto;" border="0" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="content-padding" style="padding: 24px 20px;">
+                            <div style="margin-bottom: 14px;">
+                                <span style="font-size: 10px; font-weight: 800; color: #044335; text-transform: uppercase; letter-spacing: 1px; background-color: #ECFDF5; border: 1px solid #A7F3D0; padding: 4px 10px; border-radius: 4px; display: inline-block;">
+                                    BULLETIN PROTOCOLAIRE • JOUR J EN DIRECT
+                                </span>
+                            </div>
+
+                            <div class="mobile-title" style="font-size: 18px; font-weight: 800; color: #111827; margin-bottom: 16px; line-height: 1.3;">
+                                Ouverture des portiques d'accueil &amp; émargement
+                            </div>
+
+                            <p style="margin: 0 0 14px; font-size: 15px; font-weight: 700; color: #111827;">
+                                Bonjour {{ contact.PRENOM }} {{ contact.NOM }},
+                            </p>
+
+                            <p style="margin: 0 0 22px; font-size: 14px; line-height: 1.6; color: #374151;">
+                                Le desk d'accueil protocolaire et les portiques d'émargement sont désormais officiellement ouverts. Le Bureau Exécutif de l'ASEGUIM a le plaisir de vous accueillir pour la première journée des <b>48 Heures de l'ASEGUIM 2026</b>.
+                            </p>
+
+                            <div style="border: 1.5px solid #111827; border-radius: 8px; padding: 20px 16px; text-align: center; background-color: #FFFFFF; margin-bottom: 22px;">
+                                <div style="font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: #6B7280; margin-bottom: 4px;">
+                                    VOTRE PASS D'ACCÈS IMMÉDIAT
+                                </div>
+                                <div style="font-size: 16px; font-weight: 900; color: #111827; margin-bottom: 14px; text-transform: uppercase;">
+                                    {{ contact.PRENOM }} {{ contact.NOM }}
+                                </div>
+
+                                <div style="display: inline-block; padding: 10px; background: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 6px; margin-bottom: 10px;">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data={{ contact.QR_TOKEN | default: contact.EMAIL }}&color=111827" width="140" height="140" alt="QR Code d'accès rapide" style="display: block; margin: 0 auto;" />
+                                </div>
+
+                                <div style="font-family: monospace; font-size: 11.5px; font-weight: 800; color: #111827; letter-spacing: 1.5px;">
+                                    PASS NUMÉRIQUE VÉRIFIÉ
+                                </div>
+                                <div style="font-size: 9.5px; font-weight: 700; color: #044335; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;">
+                                    PRÉSENTEZ CE QR CODE DIRECTEMENT AU COMMISSAIRE D'ACCUEIL
+                                </div>
+                            </div>
+
+                            <div style="background-color: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 6px; padding: 14px 16px; margin-bottom: 20px;">
+                                <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; color: #111827; letter-spacing: 0.8px; margin-bottom: 3px;">
+                                    ASSISTANCE PROTOCOLAIRE SUR SITE
+                                </div>
+                                <div style="font-size: 12px; color: #4B5563; line-height: 1.5;">
+                                    Pour toute orientation, stationnement ou demande particulière à votre arrivée à la Faculté de Science Juridique de Mohammedia, l'équipe protocolaire se tient à votre entière disposition au desk central ou par téléphone : <b>+212 6 78 28 30 23</b>.
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 18px 20px; background-color: #F9FAFB; border-top: 1px solid #E5E7EB; text-align: center;">
+                            <div style="font-size: 10.5px; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.8px;">
+                                Commissariat Général • 48H de l'ASEGUIM
+                            </div>
+                            <div style="font-size: 9.5px; color: #9CA3AF; margin-top: 4px;">
+                                © 2026 ASEGUIM Mohammédia. Tous droits réservés.
+                            </div>
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

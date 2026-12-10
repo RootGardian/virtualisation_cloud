@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+/* =========================================================
+   CUSTOM UTILITIES — Simandou Mining Summit Design System
+   ========================================================= */
+@layer utilities {
+  .font-syne        { font-family: 'Syne', sans-serif; }
+  .font-jakarta     { font-family: 'Plus Jakarta Sans', sans-serif; }
+  .font-montserrat  { font-family: 'Montserrat', sans-serif; }
+
+  /* Dot matrix filigrane signature Simandou */
+  .dot-matrix-white {
+    background-image: radial-gradient(rgba(255,255,255,0.32) 1.8px, transparent 1.8px);
+    background-size: 18px 18px;
+  }
+  .dot-matrix-dark {
+    background-image: radial-gradient(rgba(11,79,72,0.14) 1.8px, transparent 1.8px);
+    background-size: 18px 18px;
+  }
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Open Sans', Arial, sans-serif;
+  color: #1e293b;
+  background-color: #ffffff;
+  line-height: 1.6;
+  overflow-x: hidden;
+  max-width: 100vw;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent iOS input zoom */
+input, select, textarea { font-size: 16px !important; }
+
+/* =========================================================
+   TYPOGRAPHIE — PAS de text-transform global sur h1/h2/h3
+   (le style Simandou utilise la casse normale, pas CAPS)
+   ========================================================= */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  /* NO text-transform here — handled per component */
+  line-height: 1.15;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.animate-fade-in { animation: fadeInUp 0.75s cubic-bezier(0.2,0.8,0.2,1) forwards; opacity: 0; }
+.stagger-1 { animation-delay: 0.10s; }
+.stagger-2 { animation-delay: 0.20s; }
+.stagger-3 { animation-delay: 0.30s; }
+.stagger-4 { animation-delay: 0.40s; }
+.stagger-5 { animation-delay: 0.50s; }
+
+/* =========================================================
+   CSS VARIABLES (backward-compat pour Registration/Login)
+   ========================================================= */
+:root {
+  --bem-red:              #C40030;
+  --bem-red-dark:         #A00028;
+  --bem-blue-night:       #1F2937;
+  --bem-blue-light:       #374151;
+  --text-dark:            #1F2937;
+  --text-gray:            #7F8C8D;
+  --white:                #FFFFFF;
+  --bg-light:             #F8F9FA;
+  --border-radius:        4px;
+  --bem-red-shadow:       rgba(196,0,48,0.10);
+  --bem-red-shadow-heavy: rgba(196,0,48,0.20);
+
+  /* Simandou tokens */
+  --sim-orange:  #E27838;
+  --sim-green:   #0B4F48;
+}
+
+/* =========================================================
+   LAYOUT HELPERS (préservés pour Registration & Admin)
+   ========================================================= */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================================
+   BOUTONS GLOBAUX (Registration / Login uniquement)
+   ========================================================= */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  cursor: pointer;
+  border: none;
+}
+.btn-primary         { background: var(--bem-red); color: #fff; border: 2px solid var(--bem-red); }
+.btn-primary:hover   { background: var(--bem-red-dark); border-color: var(--bem-red-dark); transform: translateY(-2px); }
+.btn-secondary       { background: #fff; color: var(--bem-red); border: 2px solid var(--bem-red); }
+.btn-secondary:hover { background: var(--bem-red); color: #fff; }
+
+/* =========================================================
+   REGISTRATION / INSCRIPTION FORMS
+   ========================================================= */
+.registration-container-senior {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+@media (min-width: 1024px) {
+  .registration-container-senior { grid-template-columns: 1.6fr 1fr; gap: 60px; }
+}
+
+.form-row-smart {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 500px) {
+  .form-row-smart { grid-template-columns: 1fr 1fr; }
+}
+
+.payment-grid-adaptive {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+@media (min-width: 640px) {
+  .payment-grid-adaptive { grid-template-columns: 1fr 1fr; }
+}
+
+.name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 576px) { .name-grid { grid-template-columns: 1fr !important; gap: 15px !important; } }
+
+.payment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 576px) { .payment-grid { grid-template-columns: 1fr !important; } }
+
+.badge-preview-card-senior {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 120px;
+  transition: transform 0.3s ease;
+}
+@media (max-width: 1023px) { .badge-preview-card-senior { position: static; margin-top: 40px; } }
+
+/* =========================================================
+   TICKET PAGE (préservé)
+   ========================================================= */
+.tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 30px;
+}
+@media (max-width: 768px) {
+  .tickets-grid { grid-template-columns: 1fr !important; }
+}
+
+.ticket-card {
+  display: flex;
+  background: white;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px var(--bem-red-shadow);
+  min-height: 220px;
+}
+@media (max-width: 768px) {
+  .ticket-card { flex-direction: column; }
+  .ticket-left { flex: none !important; width: 100% !important; }
+}
+
+/* =========================================================
+   ADMIN / STAFF DASHBOARD (préservé)
+   ========================================================= */
+.desktop-only-table, .mobile-only-cards, .desktop-tabs-wrapper, .mobile-actions-wrapper { }
+@media (max-width: 992px) {
+  .desktop-only-table  { display: none    !important; }
+  .mobile-only-cards   { display: block   !important; }
+  .desktop-tabs-wrapper{ display: none    !important; }
+  .mobile-actions-wrapper{ display: block !important; }
+}
+@media (min-width: 993px) {
+  .desktop-only-table  { display: block   !important; }
+  .mobile-only-cards   { display: none    !important; }
+  .desktop-tabs-wrapper{ display: flex    !important; }
+  .mobile-actions-wrapper{ display: none  !important; }
+}
+
+/* =========================================================
+   TIMELINE (préservé pour les pages programme)
+   ========================================================= */
+.timeline-item {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+  border-left: 0 solid var(--bem-red);
+  margin-bottom: 15px;
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+}
+.timeline-item:hover { transform: translateX(10px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); border-left-width: 5px; }
+.timeline-time {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-gray);
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.timeline-time::before {
+  content: '';
+  width: 8px; height: 8px;
+  background: var(--bem-red);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--bem-red);
+}
+@media (max-width: 768px) {
+  .timeline-item { flex-direction: column; align-items: flex-start; gap: 15px; }
+  .timeline-time { min-width: auto; }
+}
+
+/* =========================================================
+   FOOTER LOGO
+   ========================================================= */
+.footer-logo { height: 50px; }
+@media (max-width: 576px) { .footer-logo { height: 40px; } }
