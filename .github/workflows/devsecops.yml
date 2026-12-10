@@ -59,3 +59,5 @@ jobs:
         with:
           target: 'http://localhost:3000'
           cmd_options: '-a'
+          allow_issue_writing: false
+          fail_action: false
