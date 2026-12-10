@@ -1,0 +1,61 @@
+name: DevSecOps Pipeline (Dynamic App)
+
+on:
+  push:
+    branches:
+      - dynamic-app
+  pull_request:
+    branches:
+      - dynamic-app
+
+jobs:
+  sast:
+    name: SAST & Dependency Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Semgrep SAST Scan
+        uses: returntocorp/semgrep-action@v1
+        with:
+          config: p/default
+
+      - name: Trivy Filesystem Vulnerability Scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'table'
+          severity: 'CRITICAL,HIGH,MEDIUM'
+
+  dast:
+    name: DAST Scan (OWASP ZAP)
+    needs: sast
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build and start Backend container
+        run: |
+          docker build -t backend-app ./Backend
+          docker run -d --name backend-container -p 3000:3000 -e PORT=3000 -e JWT_SECRET=ci-test-secret backend-app
+
+      - name: Wait for Backend to be ready
+        run: |
+          for i in {1..30}; do
+            if curl -s -f http://localhost:3000/health > /dev/null; then
+              echo "Backend is ready!"
+              break
+            fi
+            echo "Waiting for backend..."
+            sleep 2
+          done
+          curl -s -f http://localhost:3000/health
+
+      - name: OWASP ZAP Baseline Scan
+        uses: zaproxy/action-baseline@v0.12.0
+        with:
+          target: 'http://localhost:3000'
+          cmd_options: '-a'
