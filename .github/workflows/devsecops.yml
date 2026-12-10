@@ -1,0 +1,45 @@
+name: DevSecOps Pipeline (Static App)
+
+on:
+  push:
+    branches:
+      - static-app
+  pull_request:
+    branches:
+      - static-app
+
+jobs:
+  sast:
+    name: SAST Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Semgrep SAST Scan
+        uses: returntocorp/semgrep-action@v1
+        with:
+          config: p/default
+
+  dast:
+    name: DAST Scan (OWASP ZAP)
+    needs: sast
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Serve static files locally
+        run: |
+          npx --yes serve . -l 3000 &
+          sleep 3
+
+      - name: OWASP ZAP Baseline Scan
+        uses: zaproxy/action-baseline@v0.12.0
+        with:
+          target: 'http://localhost:3000'
